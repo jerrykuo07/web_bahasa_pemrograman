@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="kasir-grid">
+
+  <!-- ================= KOLOM KIRI: PILIH MENU ================= -->
+  <div>
+    <div class="judul-aksen">
+      <div class="bar"></div>
+      <h1>Pilih Menu</h1>
+    </div>
+
+    <div class="kategori-box">
+      <div class="label">Kategori</div>
+      <div class="kategori-list" id="kategoriList">
+        {% for kat in kategori_opsi %}
+          <button type="button" class="kategori-pill {{ 'aktif' if loop.first else '' }}" data-kategori="{{ kat }}">{{ kat }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tabel-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Nama Menu</th>
+              <th>Harga</th>
+              <th class="center">Stok</th>
+              <th>Deskripsi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelProdukKasir">
+            <tr><td colspan="4" class="empty-state">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="form-tambah">
+      <div class="subjudul">Tambah ke Keranjang</div>
+      <div id="labelDipilih" class="dipilih-label">Belum ada produk dipilih</div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="jumlah">Jumlah</label>
+          <input type="number" id="jumlah" min="1" value="1">
+        </div>
+        <div class="form-field">
+          <label for="catatan">Catatan</label>
+          <input type="text" id="catatan" placeholder="Contoh: tanpa es">
+        </div>
+        <button class="btn btn-primer" id="btnTambah">+ Tambah</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= KOLOM KANAN: KERANJANG ================= -->
+  <div class="keranjang-panel">
+    <div class="keranjang-header">
+      <div class="judul-aksen hijau" style="margin-bottom:2px;">
+        <div class="bar"></div>
+        <h1>Keranjang Belanja</h1>
+      </div>
+    </div>
+    <div class="keranjang-sub" id="jumlahItemKeranjang">0 item di keranjang</div>
+
+    <div class="keranjang-list" id="daftarKeranjang">
+      <div class="keranjang-kosong">Keranjang masih kosong</div>
+    </div>
+
+    <div class="total-box">
+      <div class="angka" id="totalKeranjang">Rp 0</div>
+    </div>
+
+    <div class="aksi-keranjang">
+      <button class="btn btn-netral btn-block" id="btnHapusItem">Hapus Item Terpilih</button>
+      <button class="btn btn-primer btn-block btn-besar" id="btnBayar" disabled>BAYAR</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= MODAL STRUK ================= -->
+<div class="modal-overlay hidden" id="modalStruk">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="strukJudul">Pembayaran Berhasil</h2>
+      <div class="sub" id="strukSub"></div>
+    </div>
+    <div class="modal-body" id="strukBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-primer btn-block" id="btnTutupStruk">Selesai</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/kasir.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="header-row">
+  <div class="judul-aksen" style="margin-bottom:0;">
+    <div class="bar"></div>
+    <h1>Antrean Pesanan</h1>
+  </div>
+  <div class="status-text" id="statusDapur"></div>
+</div>
+
+<div class="panel">
+  <div class="tabel-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th class="center">No. Order</th>
+          <th class="center">Waktu</th>
+          <th>Menu</th>
+          <th class="center">Qty</th>
+          <th>Catatan</th>
+        </tr>
+      </thead>
+      <tbody id="tabelDapur">
+        <tr><td colspan="5" class="empty-state">Memuat data...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="dapur-toolbar">
+  <button class="btn btn-netral" id="btnRefreshDapur">⟳ Refresh</button>
+  <button class="btn btn-aksen" id="btnSelesaiDapur">✓ Tandai Pesanan Selesai</button>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dapur.js') }}"></script>
+{% endblock %}

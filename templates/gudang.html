@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="header-row">
+  <div class="judul-aksen hijau" style="margin-bottom:0;">
+    <div class="bar"></div>
+    <h1>Data Stok Produk</h1>
+  </div>
+  <div class="status-text" id="statusGudang"></div>
+</div>
+
+<div class="kategori-box">
+  <div class="label">Pilih Kategori Menu</div>
+  <div class="kategori-list" id="kategoriListGudang">
+    {% for kat in kategori_opsi %}
+      <button type="button" class="kategori-pill {{ 'aktif' if loop.first else '' }}" data-kategori="{{ kat }}">{{ kat }}</button>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="panel">
+  <div class="tabel-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Nama Menu</th>
+          <th class="center">Harga</th>
+          <th class="center">Stok</th>
+          <th>Deskripsi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelGudang">
+        <tr><td colspan="4" class="empty-state">Memuat data...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/gudang.js') }}"></script>
+{% endblock %}

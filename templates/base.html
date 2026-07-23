@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Utama Restoran</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo">🍽</div>
+    <div>
+      <div class="brand-title">Sistem Utama Restoran</div>
+      <div class="brand-sub">Kasir &nbsp;•&nbsp; Dapur &nbsp;•&nbsp; Gudang</div>
+    </div>
+  </div>
+  <div class="accent-line"></div>
+
+  <nav class="tabnav">
+    <a href="{{ url_for('halaman_kasir') }}" class="{{ 'aktif' if tab_aktif=='kasir' else '' }}">🧾 Kasir</a>
+    <a href="{{ url_for('halaman_dapur') }}" class="{{ 'aktif' if tab_aktif=='dapur' else '' }}">🍳 Dapur</a>
+    <a href="{{ url_for('halaman_gudang') }}" class="{{ 'aktif' if tab_aktif=='gudang' else '' }}">📦 Gudang</a>
+  </nav>
+
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
